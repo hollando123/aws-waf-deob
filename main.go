@@ -25,6 +25,7 @@ func main() {
 	ReplaceOpFunctions(p)
 	EvaluateBinaryExpressions(p)
 	DecodeStrings(p)
+	FixWrappers(p)
 
 	os.WriteFile("out.js", []byte(generator.Generate(p)), 0644)
 }

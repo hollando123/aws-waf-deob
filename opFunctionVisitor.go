@@ -11,8 +11,6 @@ import (
 type OpFunction struct {
 	VariableIndexMap []string
 	ReturnExpr       *ast.Expression
-
-	// AssignExprs []*ast.AssignExpression
 }
 
 type IdentifyOpFunctionsVisitor struct {
@@ -138,7 +136,7 @@ func (v *ReplaceOpFunctionsVisitor) replaceVariables(expr *ast.Expression, varia
 func isPure(node ast.Expr) bool {
 	switch n := node.(type) {
 	case *ast.AssignExpression:
-		return isPure(n.Right.Expr) && isPure(n.Left.Expr)
+		return isPure(n.Left.Expr) && isPure(n.Right.Expr)
 	case *ast.BinaryExpression:
 		return isPure(n.Left.Expr) && isPure(n.Right.Expr)
 	case *ast.UnaryExpression:
